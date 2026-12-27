@@ -2,8 +2,6 @@
 
 package hashtree
 
-import "github.com/klauspost/cpuid/v2"
-
 // activePath reports which implementation the wrapper will dispatch to, mirroring
 // the precedence in wrapper_*_amd64.s (shani > avx512 > avx2) and the
 // supportedCPU gate. avx_x1 is unreachable in practice (supportedCPU requires one
@@ -44,5 +42,5 @@ var forcedCases = []forcedCase{
 	{"avx2", hasAVX2, forceAMD64(true, false, false, true)},
 	{"shani", hasShani, forceAMD64(true, true, false, false)},
 	{"avx512", hasAVX512, forceAMD64(true, false, true, false)},
-	{"avx_x1", cpuid.CPU.Supports(cpuid.AVX), forceAMD64(true, false, false, false)},
+	{"avx_x1", hasAVX, forceAMD64(true, false, false, false)},
 }

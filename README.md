@@ -27,11 +27,12 @@ The library automatically selects the best available implementation at runtime b
 
 
 
+
 ## Hashtree Version
 
 Built from [hashtree](https://github.com/OffchainLabs/hashtree) library:
-- **Commit:** [`76c54d6`](https://github.com/OffchainLabs/hashtree/commit/76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4)
-- **Version:** `v0.2.6`
+- **Commit:** [`955675d`](https://github.com/OffchainLabs/hashtree/commit/955675d9b6d1c43312969eb9ffbebb8e48acedb5)
+- **Version:** `untagged`
 
 
 ## Installation

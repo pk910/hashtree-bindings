@@ -1,15 +1,15 @@
 # Static Library Bundle
 
 ## Hashtree Version
-- **Commit:** 76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4
-- **Tag:** v0.2.6
+- **Commit:** 955675d9b6d1c43312969eb9ffbebb8e48acedb5
+- **Tag:** untagged
 
 ## Build Information
-- **Build Date:** 2026-09-23 07:26:18 UTC
+- **Build Date:** 2026-12-29 09:25:17 UTC
 - **Build Trigger:** schedule
 - **Repository:** pk910/hashtree-bindings
 - **Workflow:** Update Static Libraries
-- **Run ID:** 35831457481
+- **Run ID:** 52487935294
 
 ## Contents
 Each platform directory contains:
@@ -36,11 +36,11 @@ export SOURCE_DATE_EPOCH=$(git -C hashtree log -1 --format=%ct)
 
 | Platform | Host / toolchain | Compiler | `make` invocation |
 |----------|------------------|----------|-------------------|
-| linux_amd64 | ubuntu-22.04, native | `gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0` | `make CFLAGS="-O3 -Wall -Werror -static -fno-plt -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
-| linux_arm64 | ubuntu-22.04, gcc-aarch64-linux-gnu | `aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0` | `make CC=aarch64-linux-gnu-gcc ARM=1 CFLAGS="-O3 -Wall -Werror -static -fno-plt -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
+| linux_amd64 | ubuntu-22.04, native | `gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0` | `make CFLAGS="-O3 -Wall -Werror -static -fno-plt -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
+| linux_arm64 | ubuntu-22.04, gcc-aarch64-linux-gnu | `aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0` | `make CC=aarch64-linux-gnu-gcc ARM=1 CFLAGS="-O3 -Wall -Werror -static -fno-plt -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
 | linux_riscv64 | ubuntu-22.04, gcc-riscv64-linux-gnu | `riscv64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0` | `make CC=riscv64-linux-gnu-gcc RISCV=1 CFLAGS="-O3 -Wall -Werror -static -fno-plt -ffile-prefix-map=$(pwd)=. -march=rv64gc_zbb_zk" ASFLAGS="-g -fpic -march=rv64gc_zbb_zk"` |
-| darwin_arm64 | macos-14, Apple clang | `Apple clang version 15.0.0 (clang-1500.3.9.4)` | `make CFLAGS="-O3 -Wall -Werror -mmacosx-version-min=11.0 -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
-| windows_amd64 | windows-latest, MSYS2 MINGW64 | `gcc.exe (Rev5, Built by MSYS2 project) 16.1.0` | `make CFLAGS="-O3 -Wall -Werror -static -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
+| darwin_arm64 | macos-latest, Apple clang | `Apple clang version 21.0.0 (clang-2100.1.1.101)` | `make CFLAGS="-O3 -Wall -Werror -mmacosx-version-min=11.0 -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
+| windows_amd64 | windows-latest, MSYS2 MINGW64 | `gcc.exe (Rev7, Built by MSYS2 project) 16.2.0` | `make CFLAGS="-O3 -Wall -Werror -static -ffile-prefix-map=$(pwd)=." ASFLAGS="-g -fpic"` |
 
 After `make`, the archive is copied out of `build/lib/`, stripped, and re-indexed:
 
@@ -82,7 +82,7 @@ in a Linux container.
 
 **linux_amd64** - expect the hash in `lib/linux_amd64/libhashtree.a.sha256`:
 ```bash
-docker run --rm -e COMMIT=76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4 ubuntu:22.04 bash -c '
+docker run --rm -e COMMIT=955675d9b6d1c43312969eb9ffbebb8e48acedb5 ubuntu:22.04 bash -c '
   set -eu
   apt-get update -qq
   apt-get install -y -qq git ca-certificates make build-essential >/dev/null
@@ -97,7 +97,7 @@ docker run --rm -e COMMIT=76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4 ubuntu:22.04 
 
 **linux_arm64** - expect the hash in `lib/linux_arm64/libhashtree.a.sha256`:
 ```bash
-docker run --rm -e COMMIT=76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4 ubuntu:22.04 bash -c '
+docker run --rm -e COMMIT=955675d9b6d1c43312969eb9ffbebb8e48acedb5 ubuntu:22.04 bash -c '
   set -eu
   apt-get update -qq
   apt-get install -y -qq git ca-certificates make binutils gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu >/dev/null
@@ -112,7 +112,7 @@ docker run --rm -e COMMIT=76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4 ubuntu:22.04 
 
 **linux_riscv64** - expect the hash in `lib/linux_riscv64/libhashtree.a.sha256`:
 ```bash
-docker run --rm -e COMMIT=76c54d6dcf3596c03788ea5bc0ef030e9f1b43f4 ubuntu:22.04 bash -c '
+docker run --rm -e COMMIT=955675d9b6d1c43312969eb9ffbebb8e48acedb5 ubuntu:22.04 bash -c '
   set -eu
   apt-get update -qq
   apt-get install -y -qq git ca-certificates make binutils gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu >/dev/null

@@ -9,11 +9,15 @@ TEXT ·HashtreeHash(SB), 0, $2048-24
 
 #define check_shani R19
 		    MOVBU ·hasShani(SB), check_shani
+		    ADD  $2048, RSP, RSP
 		    CBNZ  check_shani, shani
 
 		    BL hashtree_sha256_neon_x4(SB)
-		    RET
+		    JMP  done
 
 shani:
 		    BL hashtree_sha256_sha_x1(SB)
+
+done:
+		    SUB  $2048, RSP, RSP
 		    RET
